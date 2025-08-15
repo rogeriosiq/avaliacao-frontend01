@@ -1,69 +1,40 @@
-# React + TypeScript + Vite
+# GitHub Explorer – React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação React que consome a API pública do GitHub para buscar usuários, visualizar dados e repositórios com ordenação e página de detalhes.
 
-Currently, two official plugins are available:
+## Requisitos
+- Node 18+ (recomendado Node 20 para evitar avisos do Vite mais recente)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Instalação
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Executar em desenvolvimento
+```bash
+npm run dev
 ```
+
+## Testes
+```bash
+npm test
+```
+
+## Funcionalidades
+- Busca de usuário pelo login
+- Exibição de avatar, seguidores, seguindo, email (quando disponível) e bio
+- Listagem de repositórios públicos com ordenação por: estrelas (desc/asc), nome e data de atualização
+- Página de detalhes do repositório com nome, descrição, estrelas, linguagem e link externo
+
+## Tecnologias
+- React com Hooks e Context API
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Vitest + Testing Library
+
+## Observações
+- Não utiliza Bootstrap nem jQuery
+- Layout responsivo (a partir de 320x480)
+- Tratamento de loading, erro e estados vazios
